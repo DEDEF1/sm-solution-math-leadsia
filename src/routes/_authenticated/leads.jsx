@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { claimLead, listAvailableLeads } from "@/lib/leads.functions";
-import { formatDate, formatPhone } from "@/lib/constants";
+import { SEGMENT_OPTIONS, formatDate, formatPhone } from "@/lib/constants";
+import { useAgency } from "@/lib/agency";
 
 export const Route = createFileRoute("/_authenticated/leads")({
   head: () => ({ meta: [{ title: "Leads Disponíveis · SM Solution Math Leads" }] }),
@@ -19,21 +20,30 @@ function AvailableLeadsPage() {
   const [loading, setLoading] = useState(true);
   const [claimingId, setClaimingId] = useState(null);
   const [search, setSearch] = useState("");
+  const agency = useAgency();
+  const myNiches = agency?.niches || [];
+  const nichesKey = myNiches.join(",");
   const [segment, setSegment] = useState("all");
   const [city, setCity] = useState("all");
+
+  // Quando o perfil da agência carrega, já mostra os leads do nicho dela.
+  useEffect(() => {
+    if (nichesKey) setSegment("match");
+  }, [nichesKey]);
 
   const load = useCallback(async () => {
     setLoading(true);
     const rows = await listAvailableLeads({
       data: {
         search: search.trim() || undefined,
-        segment: segment === "all" ? undefined : segment,
+        segment: segment === "all" || segment === "match" ? undefined : segment,
+        segments: segment === "match" ? nichesKey.split(",") : undefined,
         city: city === "all" ? undefined : city,
       },
     });
     setLeads(rows || []);
     setLoading(false);
-  }, [search, segment, city]);
+  }, [search, segment, city, nichesKey]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -49,7 +59,7 @@ function AvailableLeadsPage() {
     return () => clearInterval(timer);
   }, [load]);
 
-  const segments = [...new Set(leads.map((l) => l.segment).filter(Boolean))].sort();
+  const segments = SEGMENT_OPTIONS;
   const cities = [...new Set(leads.map((l) => l.city).filter(Boolean))].sort();
 
   const handleClaim = async (lead) => {
@@ -99,6 +109,7 @@ function AvailableLeadsPage() {
             <SelectValue placeholder="Segmento" />
           </SelectTrigger>
           <SelectContent>
+            {myNiches.length > 0 && <SelectItem value="match">Nichos da minha agência</SelectItem>}
             <SelectItem value="all">Todos os segmentos</SelectItem>
             {segments.map((s) => (
               <SelectItem key={s} value={s}>

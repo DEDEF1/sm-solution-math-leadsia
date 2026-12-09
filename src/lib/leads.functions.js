@@ -98,12 +98,14 @@ export const listAvailableLeads = createServerFn({ method: "POST" })
     z.object({
       search: z.string().max(120).optional(),
       segment: z.string().max(80).optional(),
+      segments: z.array(z.string().max(80)).max(20).optional(),
       city: z.string().max(80).optional(),
     })
   )
   .handler(async ({ context, data }) => {
     const query = { is_available: true, status: { $ne: "invalido" } };
     if (data.segment) query.segment = data.segment;
+    else if (data.segments?.length) query.segment = { $in: data.segments };
     if (data.city) query.city = data.city;
     if (data.search) query.company_name = { $regex: data.search };
 

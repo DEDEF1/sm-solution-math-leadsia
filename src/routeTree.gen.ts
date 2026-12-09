@@ -25,6 +25,7 @@ import { Route as AuthenticatedFunilRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedLeadsRouteImport } from './routes/_authenticated/leads'
 import { Route as AuthenticatedLeadsAdminRouteImport } from './routes/_authenticated/leads-admin'
 import { Route as AuthenticatedMeusLeadsRouteImport } from './routes/_authenticated/meus-leads'
+import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated/relatorios'
 import { Route as AuthenticatedSuporteRouteImport } from './routes/_authenticated/suporte'
 import { Route as AuthenticatedTarefasRouteImport } from './routes/_authenticated/tarefas'
@@ -111,6 +112,11 @@ const AuthenticatedMeusLeadsRoute = AuthenticatedMeusLeadsRouteImport.update({
   path: '/meus-leads',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRelatoriosRoute = AuthenticatedRelatoriosRouteImport.update({
   id: '/relatorios',
   path: '/relatorios',
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/leads': typeof AuthenticatedLeadsRoute
   '/leads-admin': typeof AuthenticatedLeadsAdminRoute
   '/meus-leads': typeof AuthenticatedMeusLeadsRoute
+  '/onboarding': typeof AuthenticatedOnboardingRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/leads': typeof AuthenticatedLeadsRoute
   '/leads-admin': typeof AuthenticatedLeadsAdminRoute
   '/meus-leads': typeof AuthenticatedMeusLeadsRoute
+  '/onboarding': typeof AuthenticatedOnboardingRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/_authenticated/leads': typeof AuthenticatedLeadsRoute
   '/_authenticated/leads-admin': typeof AuthenticatedLeadsAdminRoute
   '/_authenticated/meus-leads': typeof AuthenticatedMeusLeadsRoute
+  '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
   '/_authenticated/suporte': typeof AuthenticatedSuporteRoute
   '/_authenticated/tarefas': typeof AuthenticatedTarefasRoute
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/leads'
     | '/leads-admin'
     | '/meus-leads'
+    | '/onboarding'
     | '/relatorios'
     | '/suporte'
     | '/tarefas'
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/leads'
     | '/leads-admin'
     | '/meus-leads'
+    | '/onboarding'
     | '/relatorios'
     | '/suporte'
     | '/tarefas'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/_authenticated/leads'
     | '/_authenticated/leads-admin'
     | '/_authenticated/meus-leads'
+    | '/_authenticated/onboarding'
     | '/_authenticated/relatorios'
     | '/_authenticated/suporte'
     | '/_authenticated/tarefas'
@@ -387,6 +399,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMeusLeadsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/onboarding': {
+      id: '/_authenticated/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/relatorios': {
       id: '/_authenticated/relatorios'
       path: '/relatorios'
@@ -429,6 +448,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLeadsRoute: typeof AuthenticatedLeadsRoute
   AuthenticatedLeadsAdminRoute: typeof AuthenticatedLeadsAdminRoute
   AuthenticatedMeusLeadsRoute: typeof AuthenticatedMeusLeadsRoute
+  AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedRelatoriosRoute: typeof AuthenticatedRelatoriosRoute
   AuthenticatedSuporteRoute: typeof AuthenticatedSuporteRoute
   AuthenticatedTarefasRoute: typeof AuthenticatedTarefasRoute
@@ -446,6 +466,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLeadsRoute: AuthenticatedLeadsRoute,
   AuthenticatedLeadsAdminRoute: AuthenticatedLeadsAdminRoute,
   AuthenticatedMeusLeadsRoute: AuthenticatedMeusLeadsRoute,
+  AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedRelatoriosRoute: AuthenticatedRelatoriosRoute,
   AuthenticatedSuporteRoute: AuthenticatedSuporteRoute,
   AuthenticatedTarefasRoute: AuthenticatedTarefasRoute,
